@@ -15,7 +15,26 @@ Anyone who knows this secret can create a valid JWT and impersonate another user
 
 ## How I Found It
 
-1. I discovered the signing secret in a public forum post, encoded in Base64.
+1. I discovered a suspicious message in a public forum post written by Wil:
+
+   ```text
+   Network ops ref for the team: dmFsaWRhdGlvbl9rZXk9NDJuZXR3b3Jr
+   — Wil, 42 Network Ops
+   ```
+
+   The value looked like Base64, so I decoded it:
+
+   ```bash
+   echo "dmFsaWRhdGlvbl9rZXk9NDJuZXR3b3Jr" | base64 -d
+   ```
+
+   The result was:
+
+   ```text
+   validation_key=42network
+   ```
+
+   This revealed the JWT signing secret: `42network`.
 2. I also found the secret in the application configuration exposed through the XXE vulnerability.
 3. I tested the JWT signature validation using unsigned tokens and incorrect signing secrets. These tokens were rejected and redirected to `/login`.
 4. I then investigated how the application identifies users from the JWT.
