@@ -40,7 +40,7 @@ Individually, these weaknesses reveal information or reduce security protections
    The response disclosed additional backup-related metadata:
 
    ```http
-   x-backup-exclude: data/private_notes.txt
+   x-backup-exclude: ../private_notes.txt
    ```
 
 4. Inspected the session cookie after authenticating.
