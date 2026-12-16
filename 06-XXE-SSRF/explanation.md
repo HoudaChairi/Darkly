@@ -4,7 +4,7 @@
 - **Flag:** `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}`
 - **Authentication Required:** Yes — a valid session is required to use the agenda importer.
 
-## What it is
+## The bug
 
 XXE (XML External Entity) is a vulnerability that occurs when an XML parser processes external entities without proper restrictions.
 
@@ -31,7 +31,7 @@ This can lead to SSRF because the request is made from the server's network posi
 
    ![Successful XXE import](Resources/xxe-successful-import.png)
 
-## How the Breach Works
+## Exploit
 
 The XML document defines an external entity called `xxe`:
 
@@ -71,7 +71,7 @@ FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}
 
 My `exploit.sh` script automates this process by creating the malicious XML document and uploading it to `/agenda/import`.
 
-## Impact
+## Why it's dangerous
 
 This vulnerability allows an attacker to make the server access internal resources that are normally inaccessible from outside.
 
@@ -79,7 +79,7 @@ In this case, the attack exposed sensitive application configuration, authentica
 
 The vulnerability therefore compromises the separation between externally accessible application functionality and internal services.
 
-## Remediation
+## Fix
 
 - Disable external entity processing and DTD declarations in the XML parser.
 - Use a secure XML parser such as `defusedxml`.
