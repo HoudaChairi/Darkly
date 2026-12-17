@@ -40,7 +40,7 @@ The script reads the exposed hash, calculates the MD5 hash of each password in t
 
 It performs the cracking locally. It does not attempt to log in or change the account password.
 
-## Impact
+## Why it's dangerous
 
 - A weak password can be recovered from its exposed hash.
 - The recovered password may allow account access if it is still valid.
