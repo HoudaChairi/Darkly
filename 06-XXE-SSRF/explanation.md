@@ -81,7 +81,7 @@ The vulnerability therefore compromises the separation between externally access
 
 ## Fix
 
-- Disable external entity processing and DTD declarations in the XML parser.
+- Disable external entity processing and DTD (Document Type Definition) declarations in the XML parser.
 - Use a secure XML parser such as `defusedxml`.
 - Restrict server-side network requests to trusted destinations.
 - Prevent application processes from accessing unnecessary internal services.

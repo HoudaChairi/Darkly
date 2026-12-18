@@ -66,9 +66,7 @@ The flag was retrieved directly from the API response without being displayed an
 
 ## Why it's dangerous
 
-- **Information disclosure:** Internal fields are exposed to clients even when they are not required by the application.
-- **Hidden exposure:** Sensitive data can remain unnoticed when developers inspect only the rendered interface instead of the underlying API responses.
-- **Over-serialization:** Returning complete database objects instead of explicitly selecting permitted fields can expose sensitive information such as tokens, hashes, internal identifiers, or personal data.
+- APIs may expose sensitive data that users shouldn't see, such as passwords, tokens, and personal information. This data can be hidden in API responses even when it doesn't appear on the website.
 
 ## Fix
 

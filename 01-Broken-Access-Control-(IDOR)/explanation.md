@@ -12,7 +12,7 @@ Every profile lives at a direct, ID-based URL:
 http://localhost:4942/profile/<user_id>
 ```
 
-That page shows a **"Private note"** that is supposed to be owner-only. The server returns it to **anyone** who asks — even a visitor with no session. Referencing someone else's object straight through its ID = **IDOR**.
+That page shows a **"Private note"** that is supposed to be owner-only. The server returns it to **anyone** who asks — even a visitor with no session. Referencing someone else's object straight through its ID = **IDOR** (Insecure Direct Object Reference).
 
 ## How I found it
 

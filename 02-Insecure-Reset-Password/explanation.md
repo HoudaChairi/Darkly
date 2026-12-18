@@ -31,11 +31,9 @@ The token is predictable, and the application does not require email verificatio
 
    ![Benjamin's profile showing his email](Resources/profile-email.png)
 
-4. I calculated the MD5 hash of his email and submitted it as the reset token with a new password.
+4. After successfully changing the password, I logged in using Benjamin's email and the new password.
 
-5. After successfully changing the password, I logged in using Benjamin's email and the new password.
-
-6. I accessed the profile settings page and found the flag under **Account recovery code**.
+5. I accessed the profile settings page and found the flag under **Account recovery code**.
 
    ![Profile settings showing the recovered flag](Resources/settings-flag.png)
 
